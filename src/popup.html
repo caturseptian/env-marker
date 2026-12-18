@@ -1,41 +1,35 @@
 <!doctype html>
-<html lang="id">
+<html>
 <head>
   <meta charset="utf-8">
-  <title>Penanda Env</title>
+  <title>Env Marker</title>
   <link rel="stylesheet" href="popup.css">
   <script type="module" src="popup.js"></script>
 </head>
 <body>
   <main>
     <p id="host" class="host"></p>
-    <p id="status" class="status"></p>
+    <p id="status" class="status"><span id="status-chip" class="chip" hidden></span><span id="status-text"></span></p>
 
-    <section id="bagian-pilihan" hidden>
-      <p class="judul">Web ini adalah:</p>
-      <div id="pilihan" class="pilihan"></div>
-      <button id="tombol-hapus" class="tombol-teks" type="button" hidden>Hapus tanda</button>
+    <section id="section-choose" hidden>
+      <p class="heading" data-i18n="popupChoose"></p>
+      <p id="permission-hint" class="hint" data-i18n="popupPermissionHint" hidden></p>
+      <div id="choices" class="choices"></div>
+      <p id="no-labels" data-i18n="popupNoLabels" hidden></p>
+      <button id="button-remove" class="link danger" type="button" data-i18n="popupRemove" hidden></button>
     </section>
 
-    <section id="bagian-konfirmasi" class="konfirmasi" hidden>
-      <p id="konfirmasi-tanya" class="judul"></p>
-      <p id="konfirmasi-izin"></p>
-      <p class="kecil">Extension ini tidak membaca isi web dan tidak mengirim data ke mana pun.</p>
-      <div class="baris-tombol">
-        <button id="tombol-lanjut" class="utama" type="button">Lanjut</button>
-        <button id="tombol-batal" type="button">Batal</button>
-      </div>
+    <section id="section-permission" class="warning" hidden>
+      <p data-i18n="popupPermissionMissing"></p>
+      <button id="button-allow" class="primary" type="button" data-i18n="popupAllow"></button>
     </section>
 
-    <section id="bagian-izin" class="peringatan" hidden>
-      <p>Garis di halaman belum aktif karena izin untuk web ini belum diberikan. Ikon di toolbar tetap berwarna.</p>
-      <button id="tombol-izin" class="utama" type="button">Izinkan garis di halaman</button>
-    </section>
+    <p id="message" class="message" role="status" hidden></p>
 
-    <section id="bagian-muat-ulang" hidden>
-      <p id="muat-ulang-pesan"></p>
-      <button id="tombol-muat-ulang" class="utama" type="button">Muat ulang halaman</button>
-    </section>
+    <footer>
+      <button id="button-edit" class="link" type="button" data-i18n="popupEditLabels"></button>
+      <p class="small" data-i18n="popupPrivacy"></p>
+    </footer>
   </main>
 </body>
 </html>

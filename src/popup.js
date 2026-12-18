@@ -1,193 +1,182 @@
-// Popup: menandai web di tab aktif. Semua teks diisi dengan textContent (tanpa innerHTML).
-import { LINGKUNGAN, LABEL, WARNA, BATAS_JUMLAH_TANDA, hostDariUrl, polaUntukHost, tandaSah } from './aturan.js';
+// Popup: one click on a label marks the site in the active tab. All text is set with textContent.
+import { MAX_MARKS, readState, marksToStore, hostFromUrl, patternForHost, textColorFor } from './rules.js';
 
-const el = {
+const element = {
   host: document.getElementById('host'),
-  status: document.getElementById('status'),
-  bagianPilihan: document.getElementById('bagian-pilihan'),
-  pilihan: document.getElementById('pilihan'),
-  tombolHapus: document.getElementById('tombol-hapus'),
-  bagianKonfirmasi: document.getElementById('bagian-konfirmasi'),
-  konfirmasiTanya: document.getElementById('konfirmasi-tanya'),
-  konfirmasiIzin: document.getElementById('konfirmasi-izin'),
-  tombolLanjut: document.getElementById('tombol-lanjut'),
-  tombolBatal: document.getElementById('tombol-batal'),
-  bagianIzin: document.getElementById('bagian-izin'),
-  tombolIzin: document.getElementById('tombol-izin'),
-  bagianMuatUlang: document.getElementById('bagian-muat-ulang'),
-  muatUlangPesan: document.getElementById('muat-ulang-pesan'),
-  tombolMuatUlang: document.getElementById('tombol-muat-ulang'),
+  statusChip: document.getElementById('status-chip'),
+  statusText: document.getElementById('status-text'),
+  sectionChoose: document.getElementById('section-choose'),
+  permissionHint: document.getElementById('permission-hint'),
+  choices: document.getElementById('choices'),
+  noLabels: document.getElementById('no-labels'),
+  buttonRemove: document.getElementById('button-remove'),
+  sectionPermission: document.getElementById('section-permission'),
+  buttonAllow: document.getElementById('button-allow'),
+  message: document.getElementById('message'),
+  buttonEdit: document.getElementById('button-edit'),
 };
 
-const keadaan = {
-  tabId: null,
+const current = {
   host: null,
-  pola: null,
-  daftar: [],        // tanda sah: [{ host, lingkungan }]
-  lingkungan: null,  // tanda web ini, atau null
-  izin: false,       // izin situs untuk garis di halaman
-  tertunda: null,    // { aksi: 'tandai', lingkungan } atau { aksi: 'hapus' }
+  pattern: null,
+  labels: [],
+  labelId: null,   // label of this site, or null
+  granted: false,  // site permission for the line on the page
+  busy: false,
 };
 
-async function muat() {
-  const simpanan = await chrome.storage.local.get('tanda');
-  keadaan.daftar = tandaSah(simpanan.tanda);
-  const milikWebIni = keadaan.daftar.find(function (t) { return t.host === keadaan.host; });
-  keadaan.lingkungan = milikWebIni ? milikWebIni.lingkungan : null;
-  keadaan.izin = await chrome.permissions.contains({ origins: [keadaan.pola] });
+document.documentElement.lang = chrome.i18n.getUILanguage();
+document.documentElement.dir = chrome.i18n.getMessage('@@bidi_dir');
+for (const node of document.querySelectorAll('[data-i18n]')) {
+  node.textContent = chrome.i18n.getMessage(node.dataset.i18n);
 }
 
-function tampilkan() {
-  el.host.textContent = keadaan.host;
-  if (keadaan.lingkungan === null) {
-    el.status.textContent = 'Belum ditandai.';
+async function load() {
+  const state = readState(await chrome.storage.local.get(['labels', 'marks']));
+  current.labels = state.labels;
+  const mark = state.marks.find(function (m) { return m.host === current.host; });
+  current.labelId = mark === undefined ? null : mark.labelId;
+  current.granted = await chrome.permissions.contains({ origins: [current.pattern] });
+}
+
+function labelById(id) {
+  return current.labels.find(function (l) { return l.id === id; });
+}
+
+function render() {
+  element.host.textContent = current.host;
+  const label = current.labelId === null ? undefined : labelById(current.labelId);
+  if (label === undefined) {
+    element.statusChip.hidden = true;
+    element.statusText.textContent = chrome.i18n.getMessage('popupNotMarked');
   } else {
-    el.status.textContent = 'Ditandai sebagai ' + LABEL[keadaan.lingkungan] + '.';
+    element.statusChip.hidden = false;
+    element.statusChip.textContent = label.name;
+    element.statusChip.style.background = label.color;
+    element.statusChip.style.color = textColorFor(label.color);
+    element.statusText.textContent = chrome.i18n.getMessage('popupMarkedAs', [label.name]);
   }
-  for (const tombol of el.pilihan.children) {
-    tombol.setAttribute('aria-pressed', tombol.dataset.lingkungan === keadaan.lingkungan ? 'true' : 'false');
+  element.choices.replaceChildren();
+  for (const item of current.labels) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = item.name;
+    button.style.background = item.color;
+    button.style.color = textColorFor(item.color);
+    button.setAttribute('aria-pressed', item.id === current.labelId ? 'true' : 'false');
+    button.addEventListener('click', function () { choose(item.id); });
+    element.choices.appendChild(button);
   }
-  el.tombolHapus.hidden = keadaan.lingkungan === null;
-  el.bagianPilihan.hidden = keadaan.tertunda !== null;
-  el.bagianKonfirmasi.hidden = keadaan.tertunda === null;
-  el.bagianIzin.hidden = keadaan.lingkungan === null || keadaan.izin === true;
+  element.noLabels.hidden = current.labels.length > 0;
+  element.permissionHint.hidden = current.granted === true || current.labelId !== null;
+  element.buttonRemove.hidden = current.labelId === null;
+  element.sectionPermission.hidden = current.labelId === null || current.granted === true;
+  element.sectionChoose.hidden = false;
 }
 
-function mintaKonfirmasi(tertunda) {
-  keadaan.tertunda = tertunda;
-  el.bagianMuatUlang.hidden = true;
-  if (tertunda.aksi === 'tandai') {
-    el.konfirmasiTanya.textContent = 'Tandai ' + keadaan.host + ' sebagai ' + LABEL[tertunda.lingkungan] + '?';
-    el.konfirmasiIzin.textContent = keadaan.izin
-      ? ''
-      : 'Supaya garis berwarna bisa tampil di web ini, browser akan meminta izin. Pilih "Izinkan".';
-  } else {
-    el.konfirmasiTanya.textContent = 'Hapus tanda dari ' + keadaan.host + '?';
-    el.konfirmasiIzin.textContent = '';
+function showMessage(text, isError) {
+  element.message.textContent = text;
+  element.message.classList.toggle('error', isError === true);
+  element.message.hidden = false;
+}
+
+// Reads the stored data again (the settings page may have changed it) and saves the new mark.
+async function saveMark(labelId) {
+  const state = readState(await chrome.storage.local.get(['labels', 'marks']));
+  if (state.labels.some(function (l) { return l.id === labelId; }) === false) {
+    throw new Error('label not found');
   }
-  el.konfirmasiIzin.hidden = el.konfirmasiIzin.textContent === '';
-  tampilkan();
-  el.tombolLanjut.focus();
+  const others = state.marks.filter(function (m) { return m.host !== current.host; });
+  if (labelId !== null && others.length >= MAX_MARKS) {
+    throw new Error(chrome.i18n.getMessage('popupTooMany', [String(MAX_MARKS)]));
+  }
+  if (labelId !== null) {
+    others.push({ host: current.host, labelId: labelId });
+  }
+  await chrome.storage.local.set({ marks: marksToStore(others) });
 }
 
-function tampilkanMuatUlang(pesan) {
-  el.muatUlangPesan.textContent = pesan;
-  el.bagianMuatUlang.hidden = false;
+async function saveRemove() {
+  const state = readState(await chrome.storage.local.get(['labels', 'marks']));
+  const others = state.marks.filter(function (m) { return m.host !== current.host; });
+  await chrome.storage.local.set({ marks: marksToStore(others) });
 }
 
-async function lanjut() {
-  const tertunda = keadaan.tertunda;
-  if (tertunda === null) {
+function choose(labelId) {
+  if (current.busy || labelId === current.labelId) {
     return;
   }
-  // Objek baru dibangun dari tanda yang sah saja, diurutkan menurut host.
-  const baru = {};
-  for (const t of keadaan.daftar) {
-    if (t.host !== keadaan.host) {
-      baru[t.host] = t.lingkungan;
-    }
-  }
-  if (tertunda.aksi === 'tandai') {
-    if (keadaan.lingkungan === null && keadaan.daftar.length >= BATAS_JUMLAH_TANDA) {
-      keadaan.tertunda = null;
-      tampilkan();
-      tampilkanMuatUlang('Sudah ada ' + BATAS_JUMLAH_TANDA + ' web yang ditandai. Hapus tanda web lain dulu.');
-      el.tombolMuatUlang.hidden = true;
-      return;
-    }
-    baru[keadaan.host] = tertunda.lingkungan;
-    // Izin harus diminta langsung di dalam klik. Penyimpanan dimulai di saat yang sama, tanpa
-    // menunggu izin: bila popup tertutup ketika jendela izin browser muncul, tanda tetap tersimpan
-    // dan service worker memasang penandanya.
-    const mintaIzin = keadaan.izin ? Promise.resolve(true) : chrome.permissions.request({ origins: [keadaan.pola] });
-    const simpan = chrome.storage.local.set({ tanda: baru });
-    await simpan;
-    let izinDiberikan = false;
+  current.busy = true;
+  // The permission must be requested directly inside the click. Saving starts at the same time:
+  // if the browser closes this popup when its permission prompt opens, the label is still saved
+  // and the background shows the line as soon as permission is granted.
+  const permission = current.granted ? Promise.resolve(true) : chrome.permissions.request({ origins: [current.pattern] });
+  const saving = saveMark(labelId);
+  (async function () {
+    await saving;
+    let granted = false;
     try {
-      izinDiberikan = await mintaIzin;
-    } catch (galat) {
-      izinDiberikan = false;
+      granted = await permission;
+    } catch (error) {
+      granted = false;
     }
-    keadaan.tertunda = null;
-    await muat();
-    tampilkan();
-    tampilkanMuatUlang(izinDiberikan
-      ? 'Tanda tersimpan. Muat ulang halaman ini untuk melihat garisnya.'
-      : 'Tanda tersimpan. Ikon di toolbar sudah berwarna; garis di halaman butuh izin.');
-    el.tombolMuatUlang.hidden = izinDiberikan === false;
-    return;
-  }
-  await chrome.storage.local.set({ tanda: baru });
-  try {
-    await chrome.permissions.remove({ origins: [keadaan.pola] });
-  } catch (galat) {
-    // Izin yang memang tidak ada tidak perlu dicabut.
-  }
-  keadaan.tertunda = null;
-  await muat();
-  tampilkan();
-  tampilkanMuatUlang('Tanda dihapus. Muat ulang halaman ini untuk menghilangkan garisnya.');
-  el.tombolMuatUlang.hidden = false;
+    await load();
+    render();
+    const label = labelById(labelId);
+    showMessage(granted ? chrome.i18n.getMessage('popupDone', [label.name]) : chrome.i18n.getMessage('popupDoneNoPermission'), false);
+  })().catch(function (error) {
+    showMessage(chrome.i18n.getMessage('popupError', [error.message]), true);
+  }).finally(function () {
+    current.busy = false;
+  });
 }
 
-async function mulai() {
-  const tab = (await chrome.tabs.query({ active: true, currentWindow: true }))[0];
-  const host = tab ? hostDariUrl(tab.url) : null;
-  if (host === null) {
-    el.host.textContent = 'Halaman ini tidak bisa ditandai.';
-    el.status.textContent = 'Hanya web dengan alamat http:// atau https:// yang bisa ditandai.';
-    return;
-  }
-  keadaan.tabId = tab.id;
-  keadaan.host = host;
-  keadaan.pola = polaUntukHost(host);
-
-  for (const lingkungan of LINGKUNGAN) {
-    const tombol = document.createElement('button');
-    tombol.type = 'button';
-    tombol.textContent = LABEL[lingkungan];
-    tombol.dataset.lingkungan = lingkungan;
-    tombol.style.background = WARNA[lingkungan];
-    tombol.addEventListener('click', function () {
-      if (lingkungan !== keadaan.lingkungan) {
-        mintaKonfirmasi({ aksi: 'tandai', lingkungan: lingkungan });
-      }
-    });
-    el.pilihan.appendChild(tombol);
-  }
-  el.tombolHapus.addEventListener('click', function () {
-    mintaKonfirmasi({ aksi: 'hapus' });
-  });
-  el.tombolLanjut.addEventListener('click', function () {
-    lanjut().catch(function (galat) {
-      tampilkanMuatUlang('Gagal menyimpan: ' + galat.message);
-      el.tombolMuatUlang.hidden = true;
-    });
-  });
-  el.tombolBatal.addEventListener('click', function () {
-    keadaan.tertunda = null;
-    tampilkan();
-  });
-  el.tombolIzin.addEventListener('click', function () {
-    chrome.permissions.request({ origins: [keadaan.pola] }).then(async function (diberikan) {
-      await muat();
-      tampilkan();
-      if (diberikan) {
-        tampilkanMuatUlang('Izin diberikan. Muat ulang halaman ini untuk melihat garisnya.');
-        el.tombolMuatUlang.hidden = false;
-      }
-    });
-  });
-  el.tombolMuatUlang.addEventListener('click', function () {
-    chrome.tabs.reload(keadaan.tabId);
+async function start() {
+  element.buttonEdit.addEventListener('click', function () {
+    chrome.runtime.openOptionsPage();
     window.close();
   });
+  const tab = (await chrome.tabs.query({ active: true, currentWindow: true }))[0];
+  const host = tab === undefined ? null : hostFromUrl(tab.url);
+  if (host === null) {
+    element.host.textContent = chrome.i18n.getMessage('popupCannotMark');
+    element.statusText.textContent = chrome.i18n.getMessage('popupOnlyWeb');
+    return;
+  }
+  current.host = host;
+  current.pattern = patternForHost(host);
 
-  await muat();
-  el.bagianPilihan.hidden = false;
-  tampilkan();
+  element.buttonRemove.addEventListener('click', function () {
+    if (current.busy) {
+      return;
+    }
+    current.busy = true;
+    saveRemove().then(async function () {
+      await load();
+      render();
+      showMessage(chrome.i18n.getMessage('popupRemoved'), false);
+    }).catch(function (error) {
+      showMessage(chrome.i18n.getMessage('popupError', [error.message]), true);
+    }).finally(function () {
+      current.busy = false;
+    });
+  });
+  element.buttonAllow.addEventListener('click', function () {
+    chrome.permissions.request({ origins: [current.pattern] }).then(async function (granted) {
+      await load();
+      render();
+      if (granted) {
+        showMessage(chrome.i18n.getMessage('popupAllowed'), false);
+      }
+    }).catch(function (error) {
+      showMessage(chrome.i18n.getMessage('popupError', [error.message]), true);
+    });
+  });
+
+  await load();
+  render();
 }
 
-mulai().catch(function (galat) {
-  el.status.textContent = 'Gagal memuat: ' + galat.message;
+start().catch(function (error) {
+  showMessage(chrome.i18n.getMessage('popupError', [error.message]), true);
 });
