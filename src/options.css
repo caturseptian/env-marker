@@ -33,7 +33,29 @@ ul {
   margin: 0 0 12px;
   padding: 0;
 }
-.labels li,
+.labels li {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) 160px auto;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid #e5e7eb;
+}
+.labels li .preview {
+  justify-self: start;
+}
+.labels li .error,
+.labels li .confirm {
+  grid-column: 1 / -1;
+}
+@media (max-width: 520px) {
+  .labels li {
+    grid-template-columns: 48px minmax(0, 1fr) auto;
+  }
+  .labels li .preview {
+    grid-column: 2 / 3;
+  }
+}
 .sites li {
   display: flex;
   align-items: center;
@@ -64,7 +86,8 @@ select {
   min-width: 0;
 }
 input[type="text"] {
-  flex: 1 1 180px;
+  width: 100%;
+  box-sizing: border-box;
 }
 input[aria-invalid="true"] {
   border-color: #dc2626;
@@ -76,7 +99,8 @@ input[aria-invalid="true"] {
   border-radius: 4px;
   font: bold 12px/1.4 system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
   letter-spacing: 0.5px;
-  max-width: 220px;
+  max-width: 160px;
+  box-sizing: border-box;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
