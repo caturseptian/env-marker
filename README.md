@@ -1,80 +1,111 @@
-# Penanda Env
+# Env Marker
 
-Extension browser untuk menandai web **produksi**, **staging**, **mirror**, dan **dev** dengan garis
-berwarna, supaya tidak ada lagi percobaan yang tidak sengaja terjadi di produksi.
+A browser extension that puts a colored line and a label on the websites you choose, so you can
+always tell **production** from **staging**, **test** or any other environment, and never try
+something on production by accident.
 
-| Tanda | Warna | Label |
-|---|---|---|
-| Produksi | merah | `PRODUKSI` |
-| Staging | oranye | `STAGING` |
-| Mirror | hijau | `MIRROR` |
-| Dev | biru | `DEV` |
+- You create the labels: any name (in any language) and any color.
+- One click on the toolbar icon labels the site you are on. The line appears right away, no reload.
+- The toolbar icon also takes the label's color and first letter.
+- No network access, no tracking, no reading of the pages you visit.
 
-Web yang ditandai mendapat garis 5 px di tepi atas dan label di kiri bawah. Ikon extension di
-toolbar ikut berubah warna dengan huruf P, S, M, atau D.
+## How to use
 
-## Cara pakai
+1. Open the website you want to label.
+2. Click the **Env Marker** icon in the toolbar (a gray square with an "E").
+3. Click a label, for example **PRODUCTION**.
+4. The first time you label a website, your browser asks for permission. Choose **Allow**. The
+   permission is only for that website, so the colored line can appear there.
 
-1. Buka web yang ingin ditandai.
-2. Klik ikon **Penanda Env** di toolbar (ikon abu-abu berhuruf E).
-3. Pilih **PRODUKSI**, **STAGING**, **MIRROR**, atau **DEV**, lalu klik **Lanjut**.
-4. Saat pertama kali menandai sebuah web, browser meminta izin. Pilih **Izinkan**. Izin ini hanya
-   untuk web itu, supaya garis berwarna bisa tampil di sana.
-5. Klik **Muat ulang halaman**. Garis dan label muncul, juga setiap kali web itu dibuka lagi.
+A colored line appears at the top of the page and the label name in the bottom-left corner, now
+and every time you open that website again.
 
-Untuk mengganti tanda, ulangi langkah 2-3. Untuk menghapus, klik ikon lalu **Hapus tanda**.
+To change the label, click the icon and choose another one. To remove it, click the icon and then
+**Remove label from this site**.
 
-Bila izin ditolak, tanda tetap tersimpan dan ikon toolbar tetap berwarna, tetapi garis di halaman
-tidak muncul. Klik ikon lalu **Izinkan garis di halaman** untuk mencoba lagi.
+If you decline the permission, the label is still saved and the toolbar icon still shows it, but
+the line does not appear on the page. Click the icon and then **Allow the colored line** to try again.
 
-## Cara pasang (sementara, sebelum ada di toko extension)
+### Your own labels and colors
 
-Untuk browser berbasis Chromium. Sudah diuji di Brave 159.
+Click the icon and then **Edit labels and colors** (or open the extension's options). There you can:
 
-1. Unduh atau salin folder repo ini.
-2. Buka `brave://extensions` (Chrome: `chrome://extensions`, Edge: `edge://extensions`).
-3. Nyalakan **Developer mode** / **Mode pengembang**.
-4. Klik **Load unpacked** / **Muat yang belum dikemas**, lalu pilih folder `src`.
-5. Sematkan ikon **Penanda Env** di toolbar (ikon kepingan puzzle, lalu klik pin).
+- rename a label (up to 24 characters: letters of any language, numbers, spaces and `. : & # + _ / ( ) -`),
+- pick any color,
+- add labels (up to 20) and delete them,
+- see every labeled website, change its label or remove it.
 
-## Privasi dan keamanan
+Changes are saved immediately and appear right away on open pages.
 
-- **Tanpa jaringan.** Kebijakan keamanan extension (`connect-src 'self'`) membuat browser menolak
-  setiap koneksi keluar dari extension. Ini diuji otomatis di `tes/e2e.mjs`.
-- **Tanpa telemetry**, tanpa analitik, tanpa kode dari luar.
-- **Tidak membaca isi web.** Yang dimasukkan ke web yang ditandai hanya berkas CSS, tanpa JavaScript.
-- **Izin sekecil mungkin.** Saat dipasang, extension tidak meminta akses ke situs mana pun. Akses
-  situs diminta satu per satu, hanya untuk web yang Anda tandai, dan dicabut lagi saat tanda dihapus.
-  Izin dasar: `storage` (menyimpan daftar tanda), `scripting` (memasang CSS penanda), `activeTab`
-  (membaca alamat tab saat ikon diklik), `declarativeContent` (mewarnai ikon toolbar).
-- Daftar tanda disimpan hanya di browser Anda (`chrome.storage.local`), maksimal 500 web.
+The extension starts with four labels: PRODUCTION (red), STAGING (orange), MIRROR (green) and DEV
+(blue), named in your browser's language when a translation exists.
 
-## Batasan
+## Install (for now, before it is in the extension stores)
 
-- Garis dan label berada di dalam halaman. Elemen yang tampil di lapisan paling atas browser (dialog
-  modal `<dialog>`, mode layar penuh) bisa menutupinya. Ikon toolbar tidak bisa ditutupi halaman,
-  jadi tetap menunjukkan tanda.
-- Yang ditandai adalah satu domain utuh (mis. `app.example.com`), semua path dan port.
-- Hanya web `http://` dan `https://`. Alamat IPv6 (`[::1]`) tidak bisa ditandai.
-- Tanda tersimpan per browser, tidak disinkronkan ke perangkat lain.
-- Firefox belum didukung: pewarnaan ikon memakai `declarativeContent`, yang hanya ada di browser
-  berbasis Chromium.
+For Chromium-based browsers. The automated tests run on Brave 159.
 
-## Untuk pengembang
+1. Download or copy this repository.
+2. Open `brave://extensions` (Chrome: `chrome://extensions`, Edge: `edge://extensions`).
+3. Turn on **Developer mode**.
+4. Click **Load unpacked** and choose the `src` folder.
+5. Pin **Env Marker** to the toolbar (puzzle-piece icon, then the pin).
 
-Tanpa dependensi dan tanpa build step. Kode extension ada di `src/`.
+## Privacy and security
+
+- **No network.** The extension's security policy (`connect-src 'self'`) makes the browser refuse
+  every outgoing connection from it. This is tested automatically in `test/e2e.mjs`.
+- **No tracking**, no analytics, no remote code.
+- **Does not read pages.** On a labeled website a tiny script sends one fixed message,
+  `show-marker`. The extension then adds the line and label as a style sheet. Nothing is read from the page.
+- **Smallest possible permissions.** When installed, the extension has access to no website.
+  Access is asked for one website at a time, only for websites you label, and is removed again when
+  you remove the label. Basic permissions: `storage` (your labels), `scripting` (adding the line),
+  `activeTab` (reading the address of the current tab when you click the icon), `declarativeContent`
+  (coloring the toolbar icon).
+- Your labels and labeled websites are stored only in this browser (`chrome.storage.local`),
+  at most 500 websites.
+
+## Limitations
+
+- The line and label are inside the page. Things that the browser draws on its top layer (a modal
+  `<dialog>`, full-screen mode) can cover them. The toolbar icon cannot be covered by a page.
+- A label applies to a whole host name (for example `app.example.com`), every path and port.
+- Only `http://` and `https://` websites. IPv6 addresses (`[::1]`) cannot be labeled.
+- Labels are per browser and are not synced to other devices.
+- Firefox is not supported yet: coloring the toolbar icon uses `declarativeContent`, which only
+  Chromium-based browsers have.
+
+## Translations
+
+The extension text is in `src/_locales/<language>/messages.json` (English and Indonesian now).
+To add a language, copy `src/_locales/en/messages.json` into a new folder named with the
+[language code](https://developer.chrome.com/docs/extensions/reference/api/i18n#locales) and
+translate the `message` values.
+
+## For developers
+
+No dependencies and no build step. The extension code is in `src/`.
 
 ```
-npm test                                   # tes unit (node --test), diuji dengan Node 24
-node tes/e2e.mjs "/Applications/Brave Browser.app/Contents/MacOS/Brave Browser"
-node alat/buat-ikon.mjs                    # membuat ulang ikon PNG di src/ikon/
+npm test                                   # unit tests (node --test), tested with Node 24
+node test/e2e.mjs "/Applications/Brave Browser.app/Contents/MacOS/Brave Browser"
+node tools/make-icons.mjs                  # rewrites the default icon PNGs in src/icons/
 ```
 
-`tes/e2e.mjs` menjalankan browser Chromium headless dengan profil sementara dan memeriksa: penanda
-per lingkungan, web tanpa izin tetap polos, penanda bertahan setelah browser dibuka ulang, hapus
-tanda, data rusak, popup di halaman non-web, dan CSP yang memblokir koneksi keluar. Chrome bermerek
-versi baru tidak menerima `--load-extension`; pakai Brave atau Chromium.
+`test/e2e.mjs` starts a headless Chromium-based browser with a temporary profile and checks:
+- default labels on install
+- the marker on labeled websites, and plain pages for websites without permission or label
+- renaming, recoloring, switching and removing a label on an open page without reload
+- non-Latin names
+- the settings page: add, invalid name refused, delete a label in use
+- restart of the browser
+- update from the first build
+- broken stored data
+- the popup on non-web pages
+- the security policy blocking network access
 
-## Lisensi
+Recent branded Google Chrome does not accept `--load-extension`; use Brave or Chromium.
 
-MIT. Lihat `LICENSE`.
+## License
+
+MIT. See `LICENSE`.
