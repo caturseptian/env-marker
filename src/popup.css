@@ -1,0 +1,79 @@
+body {
+  margin: 0;
+  width: 300px;
+  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  color: #111827;
+  background: #ffffff;
+}
+main {
+  padding: 14px;
+}
+p {
+  margin: 0 0 10px;
+}
+.host {
+  font-weight: bold;
+  overflow-wrap: anywhere;
+}
+.status {
+  color: #374151;
+}
+.judul {
+  font-weight: bold;
+}
+.kecil {
+  font-size: 12px;
+  color: #4b5563;
+}
+.pilihan {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+button {
+  font: inherit;
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid #d1d5db;
+  background: #f9fafb;
+  color: #111827;
+  cursor: pointer;
+}
+button:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 1px;
+}
+.pilihan button {
+  color: #ffffff;
+  border: 0;
+  font-weight: bold;
+}
+.pilihan button[aria-pressed="true"] {
+  outline: 3px solid #111827;
+  outline-offset: 2px;
+}
+.utama {
+  background: #111827;
+  color: #ffffff;
+  border-color: #111827;
+}
+.tombol-teks {
+  border: 0;
+  background: none;
+  padding: 4px 0;
+  color: #b91c1c;
+  text-decoration: underline;
+}
+.baris-tombol {
+  display: flex;
+  gap: 8px;
+}
+.konfirmasi,
+.peringatan {
+  border-top: 1px solid #e5e7eb;
+  padding-top: 10px;
+}
+.peringatan p {
+  color: #92400e;
+}
