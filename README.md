@@ -64,6 +64,7 @@ For Chromium-based browsers. The automated tests run on Brave 159.
   (coloring the toolbar icon).
 - Your labels and labeled websites are stored only in this browser (`chrome.storage.local`),
   at most 500 websites.
+- Full privacy policy: [PRIVACY.md](PRIVACY.md).
 
 ## Limitations
 
@@ -90,7 +91,11 @@ No dependencies and no build step. The extension code is in `src/`.
 npm test                                   # unit tests (node --test), tested with Node 24
 node test/e2e.mjs "/Applications/Brave Browser.app/Contents/MacOS/Brave Browser"
 node tools/make-icons.mjs                  # rewrites the default icon PNGs in src/icons/
+node tools/make-store-images.mjs "/Applications/Brave Browser.app/Contents/MacOS/Brave Browser"
+bash tools/package.sh                      # builds dist/env-marker-<version>.zip for the stores
 ```
+
+Store listing text and permission justifications are in `store/listing.md`.
 
 `test/e2e.mjs` starts a headless Chromium-based browser with a temporary profile and checks:
 - default labels on install
