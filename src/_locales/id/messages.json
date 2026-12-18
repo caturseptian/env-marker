@@ -1,0 +1,194 @@
+{
+  "extName": {
+    "message": "Env Marker: label web produksi dan web uji"
+  },
+  "extShortName": {
+    "message": "Env Marker"
+  },
+  "extDescription": {
+    "message": "Tandai web produksi, staging, dan web lain dengan garis berwarna dan label pilihan Anda. Tanpa jaringan, tanpa pelacakan."
+  },
+  "labelProduction": {
+    "message": "PRODUKSI"
+  },
+  "labelStaging": {
+    "message": "STAGING"
+  },
+  "labelMirror": {
+    "message": "MIRROR"
+  },
+  "labelDevelopment": {
+    "message": "DEV"
+  },
+  "popupCannotMark": {
+    "message": "Halaman ini tidak bisa diberi label."
+  },
+  "popupOnlyWeb": {
+    "message": "Hanya web (alamat berawalan http:// atau https://) yang bisa diberi label."
+  },
+  "popupNotMarked": {
+    "message": "Web ini belum punya label."
+  },
+  "popupMarkedAs": {
+    "message": "Web ini berlabel $NAME$.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupChoose": {
+    "message": "Pilih label untuk web ini:"
+  },
+  "popupPermissionHint": {
+    "message": "Pertama kali, browser akan meminta izin supaya garis berwarna bisa tampil di web ini. Pilih “Izinkan”."
+  },
+  "popupPrivacy": {
+    "message": "Extension ini tidak pernah membaca isi halaman dan tidak mengirim data ke mana pun."
+  },
+  "popupRemove": {
+    "message": "Hapus label dari web ini"
+  },
+  "popupDone": {
+    "message": "Selesai. Web ini sekarang berlabel $NAME$.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupDoneNoPermission": {
+    "message": "Tersimpan. Ikon di toolbar menunjukkan label, tetapi garis berwarna di halaman butuh izin Anda."
+  },
+  "popupPermissionMissing": {
+    "message": "Garis berwarna belum bisa tampil di web ini karena izin belum diberikan. Ikon di toolbar tetap menunjukkan label."
+  },
+  "popupAllow": {
+    "message": "Izinkan garis berwarna"
+  },
+  "popupAllowed": {
+    "message": "Selesai. Garis berwarna sekarang tampil di halaman."
+  },
+  "popupRemoved": {
+    "message": "Label dihapus dari web ini."
+  },
+  "popupEditLabels": {
+    "message": "Ubah label dan warna"
+  },
+  "popupNoLabels": {
+    "message": "Belum ada label."
+  },
+  "popupTooMany": {
+    "message": "Sudah $MAX$ web yang diberi label, batas maksimal. Hapus label dari web lain dulu.",
+    "placeholders": {
+      "max": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupError": {
+    "message": "Terjadi galat: $MESSAGE$",
+    "placeholders": {
+      "message": {
+        "content": "$1"
+      }
+    }
+  },
+  "optionsTitle": {
+    "message": "Pengaturan Env Marker"
+  },
+  "optionsLabelsHeading": {
+    "message": "Label"
+  },
+  "optionsLabelsIntro": {
+    "message": "Setiap label punya nama dan warna. Di web yang berlabel, warnanya tampil sebagai garis di tepi atas dan namanya di pojok kiri bawah."
+  },
+  "optionsColor": {
+    "message": "Warna"
+  },
+  "optionsName": {
+    "message": "Nama"
+  },
+  "optionsPreview": {
+    "message": "Contoh"
+  },
+  "optionsDelete": {
+    "message": "Hapus"
+  },
+  "optionsDeleteConfirm": {
+    "message": "Hapus label $NAME$?",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "optionsDeleteConfirmUsed": {
+    "message": "Hapus label $NAME$? Web yang memakainya: $COUNT$. Label web itu ikut dihapus.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "count": {
+        "content": "$2"
+      }
+    }
+  },
+  "optionsYesDelete": {
+    "message": "Ya, hapus"
+  },
+  "optionsCancel": {
+    "message": "Batal"
+  },
+  "optionsLastLabel": {
+    "message": "Minimal harus ada satu label."
+  },
+  "optionsAdd": {
+    "message": "Tambah label"
+  },
+  "optionsMaxLabels": {
+    "message": "Label paling banyak $MAX$.",
+    "placeholders": {
+      "max": {
+        "content": "$1"
+      }
+    }
+  },
+  "optionsNewLabelName": {
+    "message": "LABEL BARU"
+  },
+  "optionsNameInvalid": {
+    "message": "Pakai 1 sampai $MAX$ karakter: huruf, angka, spasi, dan . : & # + _ / ( ) -",
+    "placeholders": {
+      "max": {
+        "content": "$1"
+      }
+    }
+  },
+  "optionsSaved": {
+    "message": "Tersimpan."
+  },
+  "optionsSitesHeading": {
+    "message": "Web berlabel"
+  },
+  "optionsSitesEmpty": {
+    "message": "Belum ada web yang diberi label. Buka sebuah web, klik ikon Env Marker di toolbar, lalu pilih label."
+  },
+  "optionsSiteLabel": {
+    "message": "Label untuk $HOST$",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "optionsRemoveSite": {
+    "message": "Hapus"
+  },
+  "optionsPrivacyHeading": {
+    "message": "Privasi"
+  },
+  "optionsPrivacyText": {
+    "message": "Label dan daftar web berlabel hanya disimpan di browser ini. Extension ini tanpa akses jaringan, tanpa pelacakan, dan tidak membaca halaman yang Anda buka."
+  }
+}

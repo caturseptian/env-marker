@@ -1,0 +1,194 @@
+{
+  "extName": {
+    "message": "Env Marker: label production and test sites"
+  },
+  "extShortName": {
+    "message": "Env Marker"
+  },
+  "extDescription": {
+    "message": "Mark production, staging and any other site with a colored line and a label you choose. No network access, no tracking."
+  },
+  "labelProduction": {
+    "message": "PRODUCTION"
+  },
+  "labelStaging": {
+    "message": "STAGING"
+  },
+  "labelMirror": {
+    "message": "MIRROR"
+  },
+  "labelDevelopment": {
+    "message": "DEV"
+  },
+  "popupCannotMark": {
+    "message": "This page can't be marked."
+  },
+  "popupOnlyWeb": {
+    "message": "Only websites (addresses starting with http:// or https://) can be marked."
+  },
+  "popupNotMarked": {
+    "message": "This site has no label yet."
+  },
+  "popupMarkedAs": {
+    "message": "This site is marked $NAME$.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupChoose": {
+    "message": "Choose a label for this site:"
+  },
+  "popupPermissionHint": {
+    "message": "The first time, your browser will ask for permission so the colored line can appear on this site. Choose “Allow”."
+  },
+  "popupPrivacy": {
+    "message": "This extension never reads the page and never sends data anywhere."
+  },
+  "popupRemove": {
+    "message": "Remove label from this site"
+  },
+  "popupDone": {
+    "message": "Done. This site is now marked $NAME$.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupDoneNoPermission": {
+    "message": "Saved. The toolbar icon shows the label, but the colored line on the page needs your permission."
+  },
+  "popupPermissionMissing": {
+    "message": "The colored line can't appear on this site yet because permission was not given. The toolbar icon still shows the label."
+  },
+  "popupAllow": {
+    "message": "Allow the colored line"
+  },
+  "popupAllowed": {
+    "message": "Done. The colored line is now on the page."
+  },
+  "popupRemoved": {
+    "message": "Label removed from this site."
+  },
+  "popupEditLabels": {
+    "message": "Edit labels and colors"
+  },
+  "popupNoLabels": {
+    "message": "You have no labels yet."
+  },
+  "popupTooMany": {
+    "message": "You have labeled $MAX$ sites, the maximum. Remove the label from another site first.",
+    "placeholders": {
+      "max": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupError": {
+    "message": "Something went wrong: $MESSAGE$",
+    "placeholders": {
+      "message": {
+        "content": "$1"
+      }
+    }
+  },
+  "optionsTitle": {
+    "message": "Env Marker settings"
+  },
+  "optionsLabelsHeading": {
+    "message": "Labels"
+  },
+  "optionsLabelsIntro": {
+    "message": "Each label has a name and a color. On a labeled site the color appears as a line along the top, and the name in the bottom-left corner."
+  },
+  "optionsColor": {
+    "message": "Color"
+  },
+  "optionsName": {
+    "message": "Name"
+  },
+  "optionsPreview": {
+    "message": "Preview"
+  },
+  "optionsDelete": {
+    "message": "Delete"
+  },
+  "optionsDeleteConfirm": {
+    "message": "Delete the label $NAME$?",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "optionsDeleteConfirmUsed": {
+    "message": "Delete the label $NAME$? Sites using it: $COUNT$. Their label will be removed too.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "count": {
+        "content": "$2"
+      }
+    }
+  },
+  "optionsYesDelete": {
+    "message": "Yes, delete"
+  },
+  "optionsCancel": {
+    "message": "Cancel"
+  },
+  "optionsLastLabel": {
+    "message": "You need at least one label."
+  },
+  "optionsAdd": {
+    "message": "Add a label"
+  },
+  "optionsMaxLabels": {
+    "message": "You can have up to $MAX$ labels.",
+    "placeholders": {
+      "max": {
+        "content": "$1"
+      }
+    }
+  },
+  "optionsNewLabelName": {
+    "message": "NEW LABEL"
+  },
+  "optionsNameInvalid": {
+    "message": "Use 1 to $MAX$ characters: letters, numbers, spaces and . : & # + _ / ( ) -",
+    "placeholders": {
+      "max": {
+        "content": "$1"
+      }
+    }
+  },
+  "optionsSaved": {
+    "message": "Saved."
+  },
+  "optionsSitesHeading": {
+    "message": "Labeled sites"
+  },
+  "optionsSitesEmpty": {
+    "message": "No site has a label yet. Open a website, click the Env Marker icon in the toolbar and choose a label."
+  },
+  "optionsSiteLabel": {
+    "message": "Label for $HOST$",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "optionsRemoveSite": {
+    "message": "Remove"
+  },
+  "optionsPrivacyHeading": {
+    "message": "Privacy"
+  },
+  "optionsPrivacyText": {
+    "message": "Your labels and labeled sites are stored only in this browser. The extension has no network access, no tracking, and does not read the pages you visit."
+  }
+}
